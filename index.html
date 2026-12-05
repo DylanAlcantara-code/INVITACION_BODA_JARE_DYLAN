@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dylan &amp; Jaretzy · Con mucho cariño</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Caveat:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{cuero:'#4A2C1A',cueroc:'#7A4A2A',kraft:'#E3CDA6',papel:'#F7F0DF',turq:'#2AA6A1',turqd:'#17716E'},
+fontFamily:{fell:['"IM Fell DW Pica"','Georgia','serif'],mano:['Caveat','cursive'],tipo:['"Special Elite"','"Courier New"','monospace']}}}};
+</script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+ --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{font-family:'IM Fell DW Pica',Georgia,serif;font-size:18px;color:#4A2C1A;background:#E3CDA6 var(--grain);overflow-x:hidden}
+body.locked{overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#4A2C1A;z-index:90}
+.paper{background:#F7F0DF var(--grain);box-shadow:0 2px 0 #c9b184,0 10px 24px -10px rgba(74,44,26,.45);border-radius:6px}
+.leather{background:#4A2C1A var(--grain);color:#F7F0DF}
+/* Bordado: hilo turquesa cosido dentro del borde */
+.emb{position:relative}.emb::before{content:"";position:absolute;inset:9px;border:2px dashed #2AA6A1;border-radius:3px;pointer-events:none}
+.sew{border:2px dashed #E3CDA6aa;border-radius:8px}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.typ{font-family:'Special Elite','Courier New',monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1.5rem;border-radius:6px;font-family:'Special Elite',monospace;font-size:.95rem;transition:transform .15s,background .2s}
+.btn:active{transform:translateY(2px)}
+.btn-t{background:#2AA6A1;color:#fff;box-shadow:0 3px 0 #17716E}.btn-t:hover{background:#17716E}
+.btn-l{border:2px solid #4A2C1A;color:#4A2C1A}.btn-l:hover{background:#4A2C1A;color:#F7F0DF}
+.btn-k{background:#F7F0DF;color:#4A2C1A}
+input,select,textarea{width:100%;background:#fffaf0;border:0;border-bottom:2px solid #7A4A2A;padding:.65rem .25rem;font-family:'Special Elite',monospace;font-size:1rem;color:#4A2C1A}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #2AA6A1;outline-offset:2px}
+.tape{position:absolute;top:-10px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-3deg);background:#2AA6A1aa}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+/* ===== Sobre ===== */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#7A4A2A var(--grain);transition:opacity .9s}
+#intro.gone{opacity:0;pointer-events:none}
+.env{position:relative;width:min(88vw,420px);aspect-ratio:4/3;perspective:900px}
+.env>*{position:absolute}
+.env .back{inset:0;background:#c9a874;border-radius:6px}
+.env .card{left:6%;right:6%;top:8%;bottom:8%;display:grid;place-items:center;text-align:center;transition:transform 1s .55s ease}
+.env.open .card{transform:translateY(-58%)}
+.env .pocket{inset:0;background:#d6b583;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.env .flap{left:0;right:0;top:0;height:58%;background:#bf9a64;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease,z-index 0s .4s;z-index:3}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.seal{left:50%;top:58%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;z-index:4;border:0;cursor:pointer;
+ background:radial-gradient(circle at 35% 30%,#4fd0cb,#2AA6A1 55%,#17716E);box-shadow:0 4px 8px rgba(0,0,0,.4),inset 0 0 0 5px #2AA6A1,inset 0 0 0 7px #17716E;display:grid;place-items:center;transition:transform .3s,opacity .4s;animation:pulse 2s infinite}
+.env.open .seal{opacity:0;transform:scale(1.4);animation:none}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+.faq-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.faq.open .faq-b{grid-template-rows:1fr}.faq-b>div{overflow:hidden}
+#intro>div{display:grid}#intro>div>*{grid-area:1/1;place-self:center}
+#dogStage,#envWrap{transition:opacity .8s,transform .8s}
+#envWrap.pre{opacity:0;transform:scale(.7);pointer-events:none}
+#dogStage.out{opacity:0;transform:translateX(-30px);pointer-events:none}
+#dogBox{position:relative;transform:translateX(110vw);transition:transform 1.6s ease-out;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}#dogBox.arrived{transform:none}
+.leg{transform-box:fill-box;transform-origin:50% 0}
+.walk .legA{animation:trot .22s infinite alternate}.walk .legB{animation:trot .22s infinite alternate-reverse}
+.kick .leg{animation:kick .45s}
+.tail{transform-origin:92px 98px;animation:wag .45s infinite alternate}
+#dg{transform-origin:200px 110px;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}.flip #dg{transform:scaleY(-1)}
+#me{transition:transform .7s}.dropped #me{transform:translate(-250px,76px) rotate(-8deg)}
+#hat{transform-box:fill-box;transform-origin:center;transform:rotate(-8deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}.flip #hat{transform:translateY(40px) rotate(10deg)}
+.ht{position:absolute;color:#e9707a;font-size:30px;line-height:1;animation:up 1.1s forwards;pointer-events:none}
+#dots span{width:18px;height:18px;border-radius:50%;border:2px solid #F7F0DF;display:inline-block;transition:background .3s}#dots span.on{background:#2AA6A1;border-color:#2AA6A1}
+#mus{position:fixed;right:1rem;z-index:96;width:48px;height:48px;border-radius:50%;font-size:22px}
+@keyframes trot{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+.walk{animation:hop .34s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-28px) rotate(-3deg)}}
+#bark{position:absolute;top:-6px;right:4%;z-index:2;background:#F7F0DF;color:#4A2C1A;padding:.1rem .9rem;border-radius:999px;font-family:Caveat,cursive;font-weight:700;font-size:1.9rem;opacity:0;transform:scale(.3) rotate(-8deg);pointer-events:none}
+#bark.show{animation:pop 1s forwards}
+@keyframes pop{15%{opacity:1;transform:scale(1.2) rotate(-8deg)}30%{transform:scale(1) rotate(-8deg)}75%{opacity:1;transform:scale(1) rotate(-8deg)}100%{opacity:0;transform:scale(1) rotate(-8deg)}}
+.hint{opacity:0;transition:opacity .3s;transform-box:fill-box;transform-origin:center}
+.flip .hint{opacity:1;animation:ring .7s infinite alternate}
+@keyframes ring{to{transform:scale(1.1)}}
+.trail{display:flex;justify-content:center;align-items:center;gap:14px;height:64px;padding:0 4%;overflow:hidden;color:#4A2C1A}
+.pw{width:26px;height:26px;flex:none;opacity:0;transition:opacity .5s}.trail.in .pw{opacity:.38}
+.peek{position:absolute;width:64px;height:40px;overflow:hidden;pointer-events:none;z-index:3}
+.peek svg{display:block;width:64px;height:64px;animation:peek 7s ease-in-out infinite}
+@keyframes peek{0%,12%{transform:translateY(44px)}22%,68%{transform:translateY(0)}78%,100%{transform:translateY(44px)}}
+#cornerDog{position:fixed;left:0;bottom:env(safe-area-inset-bottom,0px);width:84px;height:54px;overflow:hidden;z-index:40;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+#cornerDog svg{display:block;width:84px;height:84px;transform-origin:50% 100%;animation:corner 8s ease-in-out infinite}
+@keyframes corner{0%,15%{transform:rotate(18deg) translate(-14px,60px)}28%,70%{transform:rotate(18deg) translate(-14px,8px)}82%,100%{transform:rotate(18deg) translate(-14px,60px)}}@keyframes kick{25%{transform:rotate(-35deg)}60%{transform:rotate(30deg)}}@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}@keyframes up{to{transform:translateY(-70px) scale(1.4);opacity:0}}
+</style>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="paw" viewBox="0 0 40 40"><g fill="currentColor"><ellipse cx="20" cy="27" rx="11" ry="9"/><ellipse cx="6.5" cy="18" rx="4.5" ry="6" transform="rotate(-20 6.5 18)"/><ellipse cx="15" cy="9" rx="4.5" ry="6.5"/><ellipse cx="25" cy="9" rx="4.5" ry="6.5"/><ellipse cx="33.5" cy="18" rx="4.5" ry="6" transform="rotate(20 33.5 18)"/></g></symbol><symbol id="face" viewBox="0 0 64 64"><g stroke="#2a170d" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="10" cy="34" rx="8" ry="17" fill="#6b3410" transform="rotate(12 10 34)"/><ellipse cx="54" cy="34" rx="8" ry="17" fill="#6b3410" transform="rotate(-12 54 34)"/><ellipse cx="32" cy="32" rx="19" ry="21" fill="#a0522d"/><ellipse cx="32" cy="46" rx="11" ry="9" fill="#e0b080"/><circle cx="32" cy="41" r="4" fill="#2a170d"/><circle cx="24" cy="28" r="3" fill="#2a170d" stroke="none"/><circle cx="40" cy="28" r="3" fill="#2a170d" stroke="none"/></g></symbol></defs></svg>
+
+<!-- ===== SOBRE DE APERTURA ===== -->
+<div id="intro">
+  <div class="text-center">
+    <div id="dogStage" class="text-center"><p id="dogMsg" class="hand text-3xl text-papel mb-3 px-4">¡Alguien viene con una sorpresa!</p><div id="dogBox" role="button" tabindex="0" aria-label="Rascar la pancita del perro" style="width:min(92vw,440px)"><span id="bark" aria-hidden="true">¡GUAU!</span><svg id="dog" viewBox="0 0 400 220" overflow="visible" class="walk w-full" aria-hidden="true"><ellipse cx="200" cy="196" rx="170" ry="12" fill="#2a170d" opacity=".35"/><g id="dg" stroke="#2a170d" stroke-width="3" stroke-linejoin="round"><g class="tail"><path d="M92 98 Q56 90 48 52 Q70 70 98 82Z" fill="#a0522d"/></g><rect class="leg legB" x="112" y="128" width="17" height="42" rx="8" fill="#8a4524"/><rect class="leg legA" x="240" y="128" width="17" height="42" rx="8" fill="#8a4524"/><rect x="88" y="82" width="214" height="56" rx="28" fill="#a0522d"/><ellipse cx="195" cy="128" rx="72" ry="9" fill="#e0b080" stroke="none"/><rect class="leg legA" x="150" y="130" width="17" height="42" rx="8" fill="#a0522d"/><rect class="leg legB" x="270" y="130" width="17" height="42" rx="8" fill="#a0522d"/><path d="M140 82 H282 Q290 82 290 92 V118 Q290 124 282 124 H150 Q140 124 140 114Z" fill="#3b2314"/><path d="M140 92 Q215 114 290 92" fill="none" stroke="#2AA6A1" stroke-width="2" stroke-dasharray="4 3"/><path d="M146 124v11M156 124v11M166 124v11M176 124v11M186 124v11M196 124v11M206 124v11M216 124v11M226 124v11M236 124v11M246 124v11M256 124v11M266 124v11M276 124v11" fill="none" stroke="#e0b080" stroke-width="3" stroke-linecap="round"/><polygon points="252,92 254.6,98.5 261.5,98.8 256.1,103.2 258,110 252,106 246,110 247.9,103.2 242.5,98.8 249.4,98.5" fill="#e5e5e5" stroke-width="1.5"/><ellipse cx="318" cy="90" rx="34" ry="28" fill="#a0522d"/><ellipse cx="350" cy="102" rx="26" ry="14" fill="#a0522d"/><circle cx="373" cy="98" r="6" fill="#2a170d"/><path d="M300 70 Q282 88 292 118 Q314 108 316 80Z" fill="#6b3410"/><circle cx="330" cy="82" r="4.5" fill="#2a170d" stroke="none"/><path d="M282 118 H316 L299 148Z" fill="#2AA6A1" stroke-width="2"/><circle cx="293" cy="125" r="2" fill="#F7F0DF" stroke="none"/><circle cx="305" cy="125" r="2" fill="#F7F0DF" stroke="none"/><circle cx="299" cy="134" r="2" fill="#F7F0DF" stroke="none"/><path d="M340 112 q10 4 18 0" fill="none" stroke-width="2"/></g><g id="hat" stroke="#2a170d" stroke-width="3" stroke-linejoin="round"><path d="M270 52 Q290 68 320 68 Q350 68 370 52 Q345 60 320 60 Q295 60 270 52Z" fill="#231c18"/><path d="M298 60 L302 30 Q310 22 320 30 Q330 22 338 30 L342 60Z" fill="#2b2420"/><rect x="299" y="49" width="42" height="8" fill="#2AA6A1" stroke-width="1.5"/><circle cx="320" cy="53" r="3.5" fill="#e5e5e5" stroke-width="1.5"/></g><ellipse class="hint" cx="195" cy="92" rx="82" ry="17" fill="none" stroke="#F7F0DF" stroke-width="3" stroke-dasharray="7 7"/><g id="me"><g transform="translate(335 108) rotate(-12)"><rect width="44" height="30" rx="3" fill="#F7F0DF" stroke="#2a170d" stroke-width="2"/><path d="M0 0 L22 17 L44 0" fill="none" stroke="#2a170d" stroke-width="2"/><circle cx="22" cy="17" r="5" fill="#2AA6A1"/></g></g></svg></div><div id="dots" class="flex justify-center gap-3 mt-5"><span></span><span></span><span></span></div><button id="skip" class="typ text-xs text-papel underline mt-5">Saltar</button></div><div id="envWrap" class="pre"><div class="env" id="env">
+      <div class="back"></div>
+      <div class="card paper emb"><div><p class="typ text-xs">Con cariño para ti</p><p class="font-fell italic text-3xl mt-1">Dylan &amp; Jaretzy</p></div></div>
+      <div class="pocket"></div><div class="flap"></div>
+      <button class="seal" id="seal" aria-label="Abrir la invitación">
+        <svg width="38" height="38" viewBox="0 0 32 32" fill="none" stroke="#0f4f4d" stroke-width="3.5" stroke-linecap="round"><path d="M8 5v11a8 8 0 0016 0V5"/><circle cx="8" cy="9" r=".8"/><circle cx="24" cy="9" r=".8"/></svg>
+      </button>
+    </div>
+    <p class="hand text-2xl text-papel mt-10">Toca el sello para abrir</p></div>
+  </div>
+</div>
+
+<!-- ===== NAVEGACIÓN (cuero cosido) ===== -->
+<header class="fixed top-0 inset-x-0 z-50 leather" style="padding-top:env(safe-area-inset-top,0px)">
+  <nav class="max-w-5xl mx-auto flex items-center justify-between px-5 h-14">
+    <a href="#inicio" class="hand text-2xl">D &amp; J</a>
+    <ul class="hidden md:flex gap-6 typ text-sm">
+      <li><a href="#historia">Historia</a></li><li><a href="#evento">Evento</a></li><li><a href="#vestimenta">Vestimenta</a></li>
+      <li><a href="#regalos">Regalos</a></li><li><a href="#rsvp">Confirmar</a></li><li><a href="#recuerdos">Recuerdos</a></li><li><a href="#faq">Dudas</a></li>
+    </ul>
+    <button id="burger" class="md:hidden p-2" aria-label="Abrir menú" aria-expanded="false"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h18M4 13h18M4 19h18"/></svg></button>
+  </nav>
+  <ul id="mm" class="hidden md:hidden typ px-5 pb-4 pt-2 space-y-3 border-t border-dashed border-kraft/40">
+    <li><a href="#historia">Historia</a></li><li><a href="#evento">Evento</a></li><li><a href="#vestimenta">Vestimenta</a></li>
+    <li><a href="#regalos">Regalos</a></li><li><a href="#rsvp">Confirmar asistencia</a></li><li><a href="#recuerdos">Recuerdos y canciones</a></li><li><a href="#faq">Dudas</a></li>
+  </ul>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section id="inicio" class="relative overflow-hidden min-h-[100svh] grid place-items-center px-5 pt-20 pb-12"><div data-foto="0" class="hidden absolute inset-0" style="opacity:.45;filter:sepia(.45)"></div>
+  <div class="paper emb max-w-lg w-full text-center px-8 py-14 relative">
+    <div class="tape"></div>
+    <p class="hand text-3xl text-cueroc">Hoy, mañana y siempre</p>
+    <h1 class="font-fell italic text-6xl sm:text-7xl leading-[1.05] mt-4">Dylan<br><span class="text-4xl text-turqd">y</span><br>Jaretzy</h1>
+    <p class="mt-6 typ text-sm">te invitan a celebrar su boda</p>
+    <!-- Sello postal -->
+    <div class="mx-auto mt-8 w-32 h-32 rounded-full border-4 border-double border-turqd text-turqd grid place-items-center rotate-[-6deg]">
+      <div class="typ leading-tight"><div class="text-xs">SEPTIEMBRE</div><div class="text-4xl">11</div><div class="text-xs">2027</div></div>
+    </div>
+    <p class="typ text-xs mt-3">Hora por confirmar</p>
+    <a href="#rsvp" class="btn btn-t mt-8">Confirmar asistencia</a>
+  </div>
+</section>
+
+<!-- ===== CUENTA REGRESIVA ===== -->
+<section class="px-5 py-14">
+  <div class="max-w-2xl mx-auto leather rounded-xl p-6 text-center rv">
+    <h2 class="hand text-3xl">Falta poquito para el gran día</h2>
+    <div class="grid grid-cols-4 gap-2 mt-5">
+      <div class="sew py-4"><div id="cd-d" class="typ text-3xl sm:text-4xl">0</div><div class="text-xs">días</div></div>
+      <div class="sew py-4"><div id="cd-h" class="typ text-3xl sm:text-4xl">0</div><div class="text-xs">horas</div></div>
+      <div class="sew py-4"><div id="cd-m" class="typ text-3xl sm:text-4xl">0</div><div class="text-xs">minutos</div></div>
+      <div class="sew py-4"><div id="cd-s" class="typ text-3xl sm:text-4xl">0</div><div class="text-xs">segundos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HISTORIA ===== -->
+<section id="historia" class="px-5 py-16">
+  <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <div class="rv">
+      <h2 class="font-fell italic text-4xl">Nuestra historia</h2>
+      <!-- EDITA: su historia real -->
+      <p class="mt-5 leading-relaxed">Como las mejores historias del campo, la nuestra empezó sin prisa: una mirada, una plática larga y un camino que decidimos andar juntos. Hoy queremos que seas parte de la siguiente página.</p>
+      <p class="hand text-3xl text-turqd mt-4">“Donde tú estés, es mi hogar.”</p>
+    </div>
+    <!-- Reemplaza cada .foto por <img src="..." class="w-full h-full object-cover"> -->
+    <div class="relative h-[360px] rv">
+      <div class="paper absolute left-0 top-2 w-[58%] p-2 pb-8 rotate-[-4deg]"><div class="tape"></div><div class="foto h-44" data-foto="1" style="background:linear-gradient(150deg,#7A4A2A,#4A2C1A)"></div><p class="hand text-lg text-center">Nosotros</p></div>
+      <div class="paper absolute right-0 top-0 w-[46%] p-2 pb-7 rotate-[5deg]"><div class="tape"></div><div class="foto h-32" data-foto="2" style="background:linear-gradient(150deg,#2AA6A1,#17716E)"></div><p class="hand text-lg text-center">El rancho</p></div>
+      <div class="paper absolute right-6 bottom-0 w-[50%] p-2 pb-7 rotate-[-2deg]"><div class="tape"></div><div class="foto h-32" data-foto="3" style="background:linear-gradient(150deg,#E3CDA6,#b99560)"></div><p class="hand text-lg text-center">Juntos</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERÍA (aparece sola cuando agregas 5+ fotos en CFG.fotos) ===== -->
+<section id="galeria" class="hidden px-5 py-14"><div class="max-w-4xl mx-auto"><h2 class="hand text-4xl text-center">Momentos nuestros</h2><div id="gal" class="grid grid-cols-2 sm:grid-cols-3 gap-5 mt-8"></div></div></section>
+<!-- ===== EVENTO ===== -->
+<section id="evento" class="px-5 py-16">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="font-fell italic text-4xl text-center rv">Cuándo y dónde</h2>
+    <div class="grid md:grid-cols-2 gap-6 mt-10">
+      <article class="paper emb p-8 rv"><h3 class="hand text-3xl text-turqd">Ceremonia</h3>
+        <p class="typ text-sm mt-2">11 de septiembre de 2027 · hora por confirmar</p>
+        <p class="mt-3" id="cerName"></p><p class="text-base opacity-80" id="cerAddr"></p>
+        <a id="cerMap" target="_blank" rel="noopener" class="btn btn-l mt-5">Ver en Google Maps</a></article>
+      <article class="paper emb p-8 rv"><h3 class="hand text-3xl text-turqd">Recepción</h3>
+        <p class="typ text-sm mt-2">11 de septiembre de 2027 · hora por confirmar</p>
+        <p class="mt-3" id="recName"></p><p class="text-base opacity-80" id="recAddr"></p>
+        <a id="recMap" target="_blank" rel="noopener" class="btn btn-l mt-5">Ver en Google Maps</a></article>
+    </div>
+    <h3 class="hand text-4xl text-center mt-14 rv">El día, puntada por puntada</h3>
+    <ol id="tl" class="max-w-sm mx-auto mt-8 ml-8 sm:mx-auto border-l-[3px] border-dashed border-turq space-y-7 rv"></ol>
+  </div>
+</section>
+
+<!-- ===== VESTIMENTA ===== -->
+<section id="vestimenta" class="px-5 py-16">
+  <div class="max-w-2xl mx-auto leather rounded-xl p-8 text-center rv">
+    <h2 class="font-fell italic text-4xl">Cómo vestir</h2>
+    <p class="hand text-3xl text-kraft mt-3">Western elegante</p>
+    <p class="mt-3 text-base">Botas, sombrero, mezclilla fina o vestido campirano. Queremos verte cómoda, cómodo y muy guapo.</p>
+    <div class="flex justify-center gap-4 mt-6">
+      <span class="w-14 h-14 rounded-full sew" style="background:#2AA6A1" title="Turquesa"></span>
+      <span class="w-14 h-14 rounded-full sew" style="background:#7A4A2A" title="Café"></span>
+      <span class="w-14 h-14 rounded-full sew" style="background:#E3CDA6" title="Arena"></span>
+      <span class="w-14 h-14 rounded-full sew" style="background:#34495e" title="Mezclilla"></span>
+    </div>
+    <p class="typ text-sm mt-6">Reservado para la novia: blanco y marfil.</p>
+  </div>
+</section>
+
+<!-- ===== REGALOS ===== -->
+<section id="regalos" class="px-5 py-16">
+  <div class="max-w-xl mx-auto text-center rv">
+    <h2 class="font-fell italic text-4xl">Mesa de regalos</h2>
+    <p class="mt-4">Tu compañía es lo que más queremos. Si deseas tener un detalle, aquí hay opciones.</p>
+    <div class="flex flex-wrap justify-center gap-3 mt-6">
+      <a href="#" target="_blank" rel="noopener" class="btn btn-l">Liverpool</a><!-- EDITA -->
+      <a href="#" target="_blank" rel="noopener" class="btn btn-l">Amazon</a><!-- EDITA -->
+      <button id="bankBtn" class="btn btn-t" aria-expanded="false">Transferencia</button>
+    </div>
+    <div id="bank" class="hidden paper emb p-7 mt-6 text-left">
+      <p class="typ text-xs">Banco</p><p id="bBank"></p>
+      <p class="typ text-xs mt-3">Titular</p><p id="bName"></p>
+      <p class="typ text-xs mt-3">CLABE</p><p id="bClabe" class="typ break-all"></p>
+      <button id="copy" class="btn btn-t w-full mt-5">Copiar CLABE</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RSVP ===== -->
+<section id="rsvp" class="px-5 py-16">
+  <div class="max-w-lg mx-auto rv">
+    <h2 class="font-fell italic text-4xl text-center">¿Nos acompañas?</h2>
+    <p class="text-center mt-3 text-base">Responde antes del 11 de julio de 2027. Se abrirá WhatsApp con tu respuesta lista para enviar.</p>
+    <form id="rsvpForm" class="paper emb p-8 mt-7 space-y-5" novalidate>
+      <div><label for="n" class="typ text-xs">Nombre completo</label><input id="n" autocomplete="name"></div>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="sew p-3 text-center cursor-pointer has-[:checked]:bg-turq has-[:checked]:text-white typ text-sm"><input class="sr-only" type="radio" name="a" value="Sí" checked>Sí, ahí estaré</label>
+        <label class="sew p-3 text-center cursor-pointer has-[:checked]:bg-cuero has-[:checked]:text-white typ text-sm"><input class="sr-only" type="radio" name="a" value="No">No podré ir</label>
+      </div>
+      <div id="ex" class="space-y-5">
+        <div><label for="p" class="typ text-xs">Pases confirmados</label><select id="p"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+        <div><label for="d" class="typ text-xs">Alergias o restricciones</label><input id="d" placeholder="Ninguna"></div>
+      </div>
+      <p id="err" class="hidden typ text-sm text-red-800">Escribe tu nombre completo para continuar.</p>
+      <button class="btn btn-t w-full" type="submit">Enviar por WhatsApp</button>
+    </form>
+    <div id="ok" class="hidden paper emb p-8 mt-7 text-center">
+      <h3 class="hand text-4xl text-turqd" id="okT"></h3><p class="mt-2" id="okM"></p>
+      <a id="okA" target="_blank" rel="noopener" class="btn btn-l mt-5">Abrir WhatsApp de nuevo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIBRO DE VISITAS + PLAYLIST ===== -->
+<section id="recuerdos" class="px-5 py-16">
+  <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+    <div class="paper p-7 rv">
+      <h2 class="font-fell italic text-3xl">Libro de visitas</h2>
+      <p class="text-base mt-2">Déjanos unas palabras. Las leeremos todas, una por una.</p>
+      <input id="gn" class="mt-4" placeholder="Tu nombre">
+      <textarea id="gm" rows="4" class="mt-3" placeholder="Escribe tu mensaje para los novios"></textarea>
+      <button id="gs" class="btn btn-t w-full mt-4">Enviar mensaje</button>
+      <p id="gok" class="hidden hand text-2xl text-turqd mt-3 text-center">¡Gracias, lo guardamos con cariño!</p>
+    </div>
+    <div class="leather rounded-xl p-7 rv">
+      <h2 class="font-fell italic text-3xl">Nuestra playlist</h2>
+      <p class="text-base mt-2">Propón hasta 5 canciones para bailar. Las elegidas más pedidas entran a la lista.</p>
+      <div class="flex gap-2 mt-4"><input id="sg" class="!bg-papel" placeholder="Artista – canción"><button id="sa" class="btn btn-k shrink-0" aria-label="Agregar canción">+</button></div>
+      <ul id="sl" class="mt-4 space-y-2 typ text-sm"></ul>
+      <button id="ss" class="btn btn-k w-full mt-4">Enviar mis canciones</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOSPEDAJE Y FAQ ===== -->
+<section id="faq" class="px-5 py-16">
+  <div class="max-w-xl mx-auto">
+    <h2 class="font-fell italic text-4xl text-center rv">Hospedaje y dudas</h2>
+    <div id="fl" class="mt-8 space-y-3 rv"></div>
+  </div>
+</section>
+</main>
+
+<footer class="leather text-center py-10 px-5">
+  <p class="hand text-4xl">Dylan &amp; Jaretzy</p><p class="typ text-xs mt-2">11 · 09 · 2027</p>
+</footer>
+<button id="mus" class="hidden btn-t" style="bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))" aria-label="Silenciar música">♪</button>
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bg-cuero text-papel typ text-sm px-5 py-3 rounded opacity-0 pointer-events-none transition-opacity z-[95]" style="bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))" role="status"></div>
+
+<script>
+/* ============ CONFIGURACIÓN: edita tus datos aquí ============ */
+const CFG={
+  fotos:[],   // Fotos (URL o data:). [0]=fondo del inicio, [1-3]=historia, [4+]=galería
+  fecha:'2027-09-11T00:00:00',             // con hora: '2027-09-11T17:00:00'
+  wa:'525644148059',                        // lada país + 10 dígitos
+  ceremonia:{n:'Lugar por confirmar',d:'Dirección por confirmar',mapa:''},
+  recepcion:{n:'Lugar por confirmar',d:'Dirección por confirmar',mapa:''},
+  banco:{b:'Por confirmar',t:'Dylan Alcántara Román',c:'000000000000000000'},
+  itin:[['Ceremonia','Hora por confirmar'],['Cóctel de bienvenida','Hora por confirmar'],['Cena','Hora por confirmar'],['Baile','Hora por confirmar']],
+  faq:[['Hotel sugerido: Hotel Ejemplo','Pregunta por la tarifa “Boda Dylan y Jaretzy”. Código de descuento: BODA2027 (edita con datos reales).'],
+       ['¿Puedo llevar niños?','Por confirmar. Te avisaremos por WhatsApp.'],
+       ['¿Hay estacionamiento?','Por confirmar junto con la ubicación final.'],
+       ['¿Cómo estará el clima?','Septiembre trae lluvias por la tarde: lleva una chamarra ligera.']]
+};
+const $=i=>document.getElementById(i);
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.k);toast.k=setTimeout(()=>t.style.opacity=0,2200)};
+const wa=txt=>{const u=`https://wa.me/${CFG.wa}?text=${encodeURIComponent(txt)}`;window.open(u,'_blank');return u};
+
+/* Sobre: al tocar el sello se abre y se desbloquea la página */
+$('seal').onclick=()=>{sfx('pop');startMusic();$('env').classList.add('open');
+  setTimeout(()=>{$('intro').classList.add('gone');document.body.classList.remove('locked')},2100)};
+
+/* ===== Sonido: efectos y guitarra sintetizada (sin archivos) ===== */
+const AC=window.AudioContext||window.webkitAudioContext;let ac,muted=false,mus;
+function ctx(){if(!ac&&AC)ac=new AC();if(ac&&ac.state==='suspended')ac.resume();return ac}
+function tone(f1,f2,d,type,v,t0){const c=ctx();if(!c||muted||c.state!=='running')return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+(t0||0);o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d)}
+function sfx(k){if(k==='yip'){tone(700,1300,.12,'square',.06);tone(800,1500,.12,'square',.06,.16)}if(k==='pop')tone(320,90,.25,'sine',.25);if(k==='happy')[523,659,784,1047].forEach((f,i)=>tone(f,f,.2,'triangle',.12,i*.1))}
+const CH=[[196,247,294,392],[262,330,392,523],[196,247,294,392],[147,185,220,294]],PAT=[0,1,2,3,2,1,2,1];let st=0;
+function startMusic(){if(mus||!ctx())return;mus=setInterval(()=>{if(muted)return;tone(CH[Math.floor(st/8)%4][PAT[st%8]],CH[Math.floor(st/8)%4][PAT[st%8]]*.99,1.3,'triangle',.07);st++},430);$('mus').classList.remove('hidden')}
+$('mus').onclick=()=>{muted=!muted;$('mus').style.opacity=muted?.5:1;$('mus').setAttribute('aria-label',muted?'Activar música':'Silenciar música')};
+
+/* ===== Perro salchicha: rascar 3 veces para recibir el sobre ===== */
+const dogBox=$('dogBox'),dogEl=$('dog'),dots=[...document.querySelectorAll('#dots span')];let scr=0,ready=false;
+const msg=t=>$('dogMsg').textContent=t;
+document.addEventListener('pointerdown',ctx,{once:true});
+let lastTap=0;
+function bark(){const b=$('bark');b.classList.remove('show');void b.offsetWidth;b.classList.add('show');tone(380,200,.16,'sawtooth',.1);tone(420,220,.18,'sawtooth',.1,.22)}
+/* Si nadie lo rasca, el perro insiste: ladra y patalea */
+setInterval(()=>{if(ready&&Date.now()-lastTap>4500){lastTap=Date.now();bark();dogEl.classList.add('kick');setTimeout(()=>dogEl.classList.remove('kick'),450)}},1000);
+function showEnv(){ready=false;$('dogStage').classList.add('out');$('envWrap').classList.remove('pre')}
+requestAnimationFrame(()=>setTimeout(()=>dogBox.classList.add('arrived'),60));
+setTimeout(()=>{dogEl.classList.remove('walk');bark()},1700);
+setTimeout(()=>{dogEl.classList.add('flip','dropped');ready=true;lastTap=Date.now();msg('¡Guau! ¡Rásquame la pancita! (3 veces)')},2600);
+dogBox.onclick=e=>{ctx();if(!ready)return;scr++;lastTap=Date.now();dots[scr-1].classList.add('on');sfx('yip');
+ dogEl.classList.add('kick');setTimeout(()=>dogEl.classList.remove('kick'),450);
+ const r=dogBox.getBoundingClientRect(),h=document.createElement('span');h.className='ht';h.textContent='♥';h.style.left=((e.clientX??(r.left+r.width/2))-r.left)+'px';h.style.top=((e.clientY??(r.top+r.height/2))-r.top)+'px';dogBox.append(h);setTimeout(()=>h.remove(),1100);
+ if(scr===1)msg('¡Le gusta! Una más');if(scr===2)msg('¡Casi! Una vez más');
+ if(scr===3){ready=false;sfx('happy');msg('¡Gracias! Aquí está tu invitación');dogEl.classList.remove('flip');setTimeout(showEnv,1500)}};
+dogBox.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dogBox.onclick(e)}};
+$('skip').onclick=showEnv;
+
+/* ===== Fotos: se aplican solas desde CFG.fotos ===== */
+document.querySelectorAll('[data-foto]').forEach(el=>{const u=CFG.fotos[+el.dataset.foto];if(u){el.style.backgroundImage=`url("${u}")`;el.style.backgroundSize='cover';el.style.backgroundPosition='center';el.classList.remove('hidden')}});
+if(CFG.fotos.length>4){CFG.fotos.slice(4).forEach((u,i)=>{const d=document.createElement('div');d.className='paper p-2 pb-6';d.style.transform=`rotate(${i%2?2.5:-2.5}deg)`;const im=document.createElement('div');im.style.cssText=`aspect-ratio:4/5;background:url("${u}") center/cover`;d.append(im);$('gal').append(d)});$('galeria').classList.remove('hidden')}
+
+$('burger').onclick=()=>{const h=$('mm').classList.toggle('hidden');$('burger').setAttribute('aria-expanded',String(!h))};
+$('mm').querySelectorAll('a').forEach(a=>a.onclick=()=>$('mm').classList.add('hidden'));
+
+/* Cuenta regresiva */
+const T=new Date(CFG.fecha).getTime();
+(function tick(){const d=Math.max(0,T-Date.now());
+ $('cd-d').textContent=Math.floor(d/864e5);$('cd-h').textContent=Math.floor(d/36e5)%24;
+ $('cd-m').textContent=Math.floor(d/6e4)%60;$('cd-s').textContent=Math.floor(d/1e3)%60;setTimeout(tick,1000)})();
+
+/* Lugares */
+const map=l=>l.mapa||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.n+' '+l.d);
+[['cer',CFG.ceremonia],['rec',CFG.recepcion]].forEach(([k,l])=>{$(k+'Name').textContent=l.n;$(k+'Addr').textContent=l.d;$(k+'Map').href=map(l)});
+$('tl').innerHTML=CFG.itin.map(([a,b])=>`<li class="pl-7 relative"><span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-turq border-4 border-kraft"></span><p class="hand text-2xl leading-none">${a}</p><p class="typ text-xs mt-1">${b}</p></li>`).join('');
+
+/* Regalos */
+$('bBank').textContent=CFG.banco.b;$('bName').textContent=CFG.banco.t;$('bClabe').textContent=CFG.banco.c;
+$('bankBtn').onclick=()=>{const h=$('bank').classList.toggle('hidden');$('bankBtn').setAttribute('aria-expanded',String(!h))};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(CFG.banco.c)}catch(e){const r=document.createRange();r.selectNodeContents($('bClabe'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}toast('Copiado al portapapeles')};
+
+/* RSVP → WhatsApp (para guardar también en Google Sheets/Formspree, haz un fetch al webhook aquí antes de wa()) */
+document.querySelectorAll('input[name=a]').forEach(r=>r.onchange=()=>$('ex').classList.toggle('hidden',document.querySelector('input[name=a]:checked').value==='No'));
+$('rsvpForm').onsubmit=e=>{e.preventDefault();const n=$('n').value.trim();
+ if(!n){$('err').classList.remove('hidden');$('n').focus();return}$('err').classList.add('hidden');
+ const si=document.querySelector('input[name=a]:checked').value==='Sí';
+ const u=wa(si?`¡Hola! Soy ${n} y confirmo mi asistencia a la boda de Dylan y Jaretzy.\nPases: ${$('p').value}\nAlergias/restricciones: ${$('d').value.trim()||'Ninguna'}`:`Hola, soy ${n}. Lamentablemente no podré asistir a la boda de Dylan y Jaretzy. ¡Les deseo lo mejor!`);
+ $('rsvpForm').classList.add('hidden');$('ok').classList.remove('hidden');
+ const f=n.split(' ')[0];$('okT').textContent=si?`¡Gracias, ${f}!`:`Te vamos a extrañar, ${f}`;
+ $('okM').textContent=si?'Envía el mensaje en WhatsApp para dejar tu lugar apartado. ¡Nos vemos el 11 de septiembre!':'Envía el mensaje en WhatsApp para avisarnos. Gracias por tu cariño.';$('okA').href=u};
+
+/* Libro de visitas → WhatsApp */
+$('gs').onclick=()=>{const n=$('gn').value.trim(),m=$('gm').value.trim();
+ if(!n||!m)return toast('Escribe tu nombre y tu mensaje');
+ wa(`Libro de visitas 💌\nDe: ${n}\n\n${m}`);$('gok').classList.remove('hidden');$('gm').value=''};
+
+/* Playlist (hasta 5 canciones) → WhatsApp */
+const songs=[];
+function drawS(){const l=$('sl');l.innerHTML='';songs.forEach((s,i)=>{const li=document.createElement('li');li.className='sew px-3 py-2 flex justify-between gap-2';
+ const sp=document.createElement('span');sp.textContent=s;const b=document.createElement('button');b.textContent='✕';b.setAttribute('aria-label','Quitar canción');b.onclick=()=>{songs.splice(i,1);drawS()};li.append(sp,b);l.append(li)})}
+const addS=()=>{const v=$('sg').value.trim();if(!v)return;if(songs.length>=5)return toast('Máximo 5 canciones');songs.push(v);$('sg').value='';drawS()};
+$('sa').onclick=addS;$('sg').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addS()}};
+$('ss').onclick=()=>{if(!songs.length)return toast('Agrega al menos una canción');wa('Canciones para la boda 🎶\n'+songs.map((s,i)=>`${i+1}. ${s}`).join('\n'));toast('¡Gracias por tu música!')};
+
+/* FAQ */
+$('fl').innerHTML=CFG.faq.map(([q,a])=>`<div class="faq paper"><button class="w-full text-left p-5 flex justify-between gap-3" aria-expanded="false"><span>${q}</span><span aria-hidden="true">＋</span></button><div class="faq-b"><div><p class="px-5 pb-5 text-base">${a}</p></div></div></div>`).join('');
+document.querySelectorAll('.faq button').forEach(b=>b.onclick=()=>{const f=b.parentElement;f.classList.toggle('open');b.setAttribute('aria-expanded',f.classList.contains('open'));b.lastChild.textContent=f.classList.contains('open')?'－':'＋'});
+
+/* Aparición suave */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ===== Huellas entre secciones: aparecen una a una al hacer scroll ===== */
+const pawSvg=(i,rot)=>`<svg class="pw" viewBox="0 0 40 40" style="transform:rotate(${rot}deg) translateX(${i%2?9:-9}px);transition-delay:${i*130}ms"><use href="#paw"/></svg>`;
+document.querySelectorAll('main>section').forEach((s,k,a)=>{if(k===a.length-1)return;const t=document.createElement('div');t.className='trail';t.setAttribute('aria-hidden','true');const dir=k%2?-90:90;t.innerHTML=Array.from({length:8},(_,i)=>pawSvg(i,dir)).join('');if(dir<0)t.style.flexDirection='row-reverse';s.after(t);io.observe(t)});
+
+/* ===== Perrito que se asoma por las esquinas de las tarjetas ===== */
+const faceSvg=d=>`<svg viewBox="0 0 64 64" style="animation-delay:${d}s"><use href="#face"/></svg>`;
+[['#inicio .paper','top:-39px;right:24px;transform:rotate(8deg)',0],['#evento article','top:-39px;right:30px;transform:rotate(-6deg)',2.3],['#rsvpForm','top:-39px;left:30px;transform:rotate(-8deg)',4.1]].forEach(([q,css,d])=>{const p=document.querySelector(q);if(!p)return;const w=document.createElement('div');w.className='peek';w.style.cssText=css;w.setAttribute('aria-hidden','true');w.innerHTML=faceSvg(d);p.append(w)});
+/* Esquina inferior de la pantalla: se asoma de vez en cuando; al tocarlo ladra */
+const cd=document.createElement('button');cd.id='cornerDog';cd.setAttribute('aria-label','Perrito asomándose: toca para saludar');cd.innerHTML=faceSvg(1);document.body.append(cd);
+cd.onclick=()=>{ctx();tone(380,200,.16,'sawtooth',.1);tone(420,220,.18,'sawtooth',.1,.22);toast('¡Guau, guau!')};
+</script>
+</body>
+</html>
